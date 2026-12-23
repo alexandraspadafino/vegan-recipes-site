@@ -87,17 +87,12 @@
 }
 
 .recipe-description {
-  margin: 0 auto 1.4rem;
+  margin: 0 auto 2.4rem;
   max-width: 620px;
   text-align: center;
   font-size: 1.1rem;
   font-weight: 600;
   line-height: 1.6;
-}
-
-.order-recipe-btn {
-  display: table;
-  margin: 0 auto 2.2rem;
 }
 
 /* ---------- vintage recipe cards ---------- */
@@ -308,7 +303,6 @@
 
   .navbar,
   .recipe-actions,
-  .order-recipe-btn,
   .recipe-sticker {
     display: none !important;
   }

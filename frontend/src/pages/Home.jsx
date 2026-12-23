@@ -15,7 +15,7 @@ export default function Home() {
           Hi! I’m <span className="hero-name">Alexandra!</span>
         </h1>
 
-        <Link to="/order" className="groovy-btn home-order-btn">Place an Order</Link>
+        <Link to="/cookies" className="groovy-btn home-cta-btn">Start Baking 🍪</Link>
       </section>
 
       <div className="retro-stripes home-stripes" aria-hidden="true" />

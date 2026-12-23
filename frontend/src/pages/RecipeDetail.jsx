@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import "./../styling/RecipeDetail.css";
 
 export default function RecipeDetail() {
@@ -83,8 +83,6 @@ ${steps}
         </div>
       </div>
       <p className="recipe-description">{recipe.description}</p>
-
-      <Link to={`/order/${id}`} className="groovy-btn order-recipe-btn">Order this recipe</Link>
 
       <section className="recipe-card ingredients-card">
       <h2>Ingredients</h2>

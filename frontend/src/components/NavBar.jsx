@@ -72,7 +72,6 @@ export default function NavBar() {
               </ul>
             )}
           </div>
-          <NavLink to="/order" className="navbar-order-btn groovy-btn">Order Now</NavLink>
         </div>
       </div>
       <div className="retro-stripes navbar-stripes" aria-hidden="true" />

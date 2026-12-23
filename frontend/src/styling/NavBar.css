@@ -90,7 +90,7 @@
   box-shadow: 2px 2px 0 var(--brown);
 }
 
-/* ---------- search + order ---------- */
+/* ---------- search ---------- */
 
 .navbar-bottom {
   display: flex;
@@ -103,7 +103,7 @@
 }
 
 .search-input {
-  width: 230px;
+  width: 300px;
   padding: 0.4rem 1rem;
   font-family: var(--font-body);
   font-size: 0.88rem;
@@ -125,12 +125,6 @@
   box-shadow: 3px 3px 0 var(--pink);
 }
 
-.navbar-order-btn {
-  flex-shrink: 0;
-  padding: 0.35rem 1.15rem;
-  font-size: 0.9rem;
-  box-shadow: 3px 3px 0 var(--brown);
-}
 
 .search-dropdown {
   position: absolute;
@@ -202,14 +196,10 @@
   }
 
   .search-input {
-    width: 170px;
+    width: 240px;
     font-size: 0.82rem;
   }
 
-  .navbar-order-btn {
-    font-size: 0.8rem;
-    padding: 0.3rem 0.9rem;
-  }
 
   .navbar-stripes {
     height: 12px;
