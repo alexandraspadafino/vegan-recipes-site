@@ -24,6 +24,7 @@
   },
   {
     "id": "cookie01",
+    "sticker": "fave!",
     "title": "Double Chocolate Chip Cookies",
     "image": "/double_choc.png",
     "description": "Chewy and chocolatey vegan cookies with a rich cocoa base. These are honestly probably the only cookie I have ever perfected and they come out amazing every. single. time. Makes about 16-18 cookies.",
@@ -778,6 +779,7 @@
   }, 
   {
     "id": "cookie16",
+    "sticker": "new!",
     "title": "Lucky Charms Sugar Cookies",
     "image": "/lucky_charms_cookies.png",
     "description": "Chewy in the middle, crispy on the outside, fun sugar cookies! Makes about 16-18 cookies.",

@@ -59,10 +59,11 @@ ${steps}
     URL.revokeObjectURL(url);
   }
 
-  if (!recipe) return <p>Loading...</p>;
+  if (!recipe) return <p className="recipe-loading">Preheating…</p>;
 
   return (
     <div className="recipe-detail">
+      {recipe.sticker && <span className="sticker recipe-sticker">{recipe.sticker}</span>}
       <h1>{recipe.title}</h1>
       <div className="recipe-image-wrapper">
         <img
@@ -73,18 +74,19 @@ ${steps}
           decoding="async"
         />
         <div className="recipe-actions">
-          <button type="button" onClick={onPrint} className="recipe-btn">
+          <button type="button" onClick={onPrint} className="recipe-btn" aria-label="Print recipe" title="Print">
             🖨️
           </button>
-          <button type="button" onClick={onDownload} className="recipe-btn recipe-btn--primary">
+          <button type="button" onClick={onDownload} className="recipe-btn recipe-btn--primary" aria-label="Download recipe" title="Download">
             ⬇️
           </button>
         </div>
       </div>
-      <p>{recipe.description}</p>
+      <p className="recipe-description">{recipe.description}</p>
 
-      <Link to={`/order/${id}`} className="order-recipe-btn">Order this recipe</Link>
+      <Link to={`/order/${id}`} className="groovy-btn order-recipe-btn">Order this recipe</Link>
 
+      <section className="recipe-card ingredients-card">
       <h2>Ingredients</h2>
       <ul className="ingredients-list">
         {recipe.ingredients.map((item, idx) => {
@@ -110,13 +112,16 @@ ${steps}
           );
         })}
       </ul>
+      </section>
 
+      <section className="recipe-card steps-card">
       <h2>Steps</h2>
       <ol className="steps-list">
         {recipe.steps.map((step, idx) => (
           <li key={idx}>{step}</li>
         ))}
       </ol>
+      </section>
 
       <div className="print-signature">
         <span className="print-signature-title">Beez Bakes</span>

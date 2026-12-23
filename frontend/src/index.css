@@ -1,11 +1,51 @@
+/* =========================================================
+   Beez Bakes — retro 70s theme
+   Warm 70s base (mustard, orange, rust, avocado, brown)
+   + disco pops (hot pink, lilac) for buttons & highlights.
+   ========================================================= */
+
 :root {
-  font-family: "Nunito", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  /* base 70s palette */
+  --cream: #fff3df;
+  --cream-deep: #fbe6c4;
+  --brown: #4a2c1d;      /* "ink": text, outlines, hard shadows */
+  --mustard: #f2b33d;
+  --orange: #e8702a;
+  --rust: #c4472b;
+  --avocado: #8a9a3b;
+
+  /* disco pops */
+  --pink: #ff4fa3;
+  --pink-soft: #ffc2df;
+  --lilac: #b99cf0;
+
+  /* type */
+  --font-logo: "Shrikhand", "Fraunces", Georgia, serif;
+  --font-display: "Fraunces", "Cooper Black", Georgia, serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* shapes */
+  --outline: 2.5px solid var(--brown);
+  --shadow-hard: 4px 4px 0 var(--brown);
+  --shadow-hard-lg: 7px 7px 0 var(--brown);
+
+  /* rainbow stripe used all over the site */
+  --stripes: linear-gradient(
+    to bottom,
+    var(--mustard) 0 25%,
+    var(--orange) 25% 50%,
+    var(--rust) 50% 75%,
+    var(--pink) 75% 100%
+  );
+
+  --nav-height: 0px; /* navbar is sticky now, so pages don't need to offset it */
+
+  font-family: var(--font-body);
   line-height: 1.5;
   font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color-scheme: light;
+  color: var(--brown);
+  background-color: var(--cream);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -13,61 +53,165 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background-color: #fff;
+  color: var(--brown);
+  /* cream paper with a faint polka-dot print */
+  background-color: var(--cream);
+  background-image: radial-gradient(rgba(232, 112, 42, 0.13) 1.5px, transparent 1.6px);
+  background-size: 26px 26px;
 }
 
-h1 {
-  font-size: 3.2em;
+a {
+  font-weight: 700;
+  color: var(--rust);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-weight: 900;
   line-height: 1.1;
-}
-
-@media (max-width: 480px) {
-  h1 {
-    font-size: 2em;
-  }
+  color: var(--brown);
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
+
+/* ---------- shared pieces ---------- */
+
+/* Chunky retro button that squishes down when pressed */
+.groovy-btn {
+  display: inline-block;
+  padding: 0.65rem 1.8rem;
+  background: var(--pink);
+  color: #fff;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  border: var(--outline);
+  border-radius: 999px;
+  box-shadow: var(--shadow-hard);
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.groovy-btn:hover {
+  background: #ff369a;
+  transform: translate(-2px, -2px) rotate(-1.5deg);
+  box-shadow: 6px 6px 0 var(--brown);
+  color: #fff;
+}
+
+.groovy-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--brown);
+}
+
+.groovy-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.groovy-btn--mustard {
+  background: var(--mustard);
+  color: var(--brown);
+}
+
+.groovy-btn--mustard:hover {
+  background: #f7c255;
+  color: var(--brown);
+}
+
+/* Four-colour stripe band */
+.retro-stripes {
+  height: 22px;
+  width: 100%;
+  background: var(--stripes);
+}
+
+/* Spinning sunburst, placed behind things */
+.sunburst {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    var(--mustard) 0deg 10deg,
+    #ffd47a 10deg 20deg
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 45%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 45%, transparent 70%);
+  animation: spin 60s linear infinite;
+  pointer-events: none;
+}
+
+/* Little rotated sticker label */
+.sticker {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  background: var(--lilac);
+  color: var(--brown);
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100;
+  font-weight: 900;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 2px solid var(--brown);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--brown);
+  transform: rotate(-4deg);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
-  a:hover {
-    color: #747bff;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
   }
-  button {
-    background-color: #f9f9f9;
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

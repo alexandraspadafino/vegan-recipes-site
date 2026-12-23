@@ -1,48 +1,79 @@
 .order-page {
-  padding: calc(var(--nav-height) + 1.5rem) 2rem 3rem;
   min-height: 100vh;
-  background-color: #fff8fb;
+  padding: 2rem 1.5rem 4rem;
   display: flex;
   justify-content: center;
 }
 
 .order-container {
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
+  animation: pop-in 0.4s ease-out both;
 }
 
 .order-title {
-  font-family: "Baloo 2", sans-serif;
-  font-size: 2rem;
-  font-weight: 800;
-  color: #ff66cc;
+  margin: 0 0 0.5rem;
+  font-size: 2.6rem;
   text-align: center;
-  margin-bottom: 0.4rem;
+  color: var(--pink);
+  text-shadow:
+    3px 3px 0 var(--mustard),
+    6px 6px 0 var(--brown);
 }
 
 .order-subtitle {
-  font-family: "Nunito", sans-serif;
-  font-size: 0.95rem;
-  color: #666;
+  margin: 0 0 2.2rem;
   text-align: center;
-  margin-bottom: 2rem;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
+/* the form sits on a retro card with a stripe header */
 .order-form {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  padding: 2.2rem 1.75rem 1.75rem;
+  background: #fffaf2;
+  border: var(--outline);
+  border-radius: 22px;
+  box-shadow: var(--shadow-hard-lg);
+  overflow: hidden;
+}
+
+.order-form::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: var(--stripes);
+  border-bottom: 2px solid var(--brown);
 }
 
 .order-section-label {
-  font-family: "Baloo 2", sans-serif;
-  font-size: 1rem;
-  font-weight: 800;
-  color: #111827;
-  letter-spacing: 0.02em;
-  margin-top: 0.5rem;
-  padding-bottom: 0.3rem;
-  border-bottom: 1.5px solid rgba(232, 74, 166, 0.2);
+  align-self: flex-start;
+  margin-top: 0.4rem;
+  padding: 0.15rem 0.95rem;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100;
+  font-size: 1.05rem;
+  font-weight: 900;
+  border: 2px solid var(--brown);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--brown);
+}
+
+.order-section-label--info {
+  background: var(--mustard);
+  transform: rotate(-2deg);
+}
+
+.order-section-label--order {
+  background: var(--lilac);
+  transform: rotate(2deg);
 }
 
 .order-field {
@@ -52,36 +83,41 @@
 }
 
 .order-field label {
-  font-family: "Nunito", sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #2d2d2d;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--brown);
 }
 
 .optional {
-  font-weight: 500;
-  color: #aaa;
+  font-weight: 600;
+  color: #a7866f;
 }
 
 .order-field input,
 .order-field select,
 .order-field textarea {
-  font-family: "Nunito", sans-serif;
-  font-size: 0.9rem;
-  color: #2d2d2d;
-  padding: 0.55rem 0.85rem;
-  border: 1.5px solid rgba(232, 74, 166, 0.25);
-  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--brown);
   background: #fff;
+  border: var(--outline);
+  border-radius: 14px;
   outline: none;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.order-field input::placeholder,
+.order-field textarea::placeholder {
+  color: #c2a896;
 }
 
 .order-field input:focus,
 .order-field select:focus,
 .order-field textarea:focus {
-  border-color: #e84aa6;
-  box-shadow: 0 0 0 3px rgba(232, 74, 166, 0.1);
+  box-shadow: 4px 4px 0 var(--pink);
+  transform: translate(-1px, -1px);
 }
 
 .order-field textarea {
@@ -89,86 +125,84 @@
 }
 
 .order-field input[type="number"] {
-  width: 100px;
+  width: 110px;
 }
 
 .order-submit {
-  margin-top: 0.5rem;
-  padding: 0.75rem 2rem;
-  background: linear-gradient(135deg, #e84aa6, #ff89c6);
-  color: #fff;
-  font-family: "Baloo 2", sans-serif;
-  font-size: 1rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  border: none;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: opacity 0.18s ease, transform 0.18s ease;
   align-self: center;
-  min-width: 160px;
-}
-
-.order-submit:hover:not(:disabled) {
-  opacity: 0.88;
-  transform: translateY(-1px);
-}
-
-.order-submit:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+  min-width: 180px;
+  margin-top: 0.6rem;
 }
 
 .order-error {
-  font-family: "Nunito", sans-serif;
-  font-size: 0.88rem;
-  color: #e84aa6;
+  margin: 0;
+  padding: 0.6rem 1rem;
   text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--rust);
+  background: var(--pink-soft);
+  border: 2px solid var(--rust);
+  border-radius: 12px;
 }
 
+/* ---------- success ---------- */
+
 .order-success {
+  max-width: 480px;
+  padding-top: 1rem;
   text-align: center;
-  padding-top: 3rem;
+  animation: pop-in 0.45s ease-out both;
+}
+
+.order-success-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto;
+}
+
+.order-success-badge span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 110px;
+  font-size: 3.4rem;
+  background: var(--pink);
+  border: 3px solid var(--brown);
+  border-radius: 50%;
+  box-shadow: var(--shadow-hard);
+  animation: wiggle 1.6s ease-in-out infinite;
 }
 
 .order-success h1 {
-  font-family: "Baloo 2", sans-serif;
-  font-size: 2rem;
-  font-weight: 800;
-  color: #ff66cc;
-  margin-bottom: 1rem;
+  margin: 0.5rem 0 1rem;
+  font-size: 2.5rem;
+  color: var(--pink);
+  text-shadow:
+    3px 3px 0 var(--mustard),
+    6px 6px 0 var(--brown);
 }
 
 .order-success p {
-  font-family: "Nunito", sans-serif;
-  font-size: 1rem;
-  color: #555;
-  margin-bottom: 1.5rem;
-}
-
-.order-home-btn {
-  display: inline-block;
-  padding: 0.65rem 2rem;
-  background: linear-gradient(135deg, #e84aa6, #ff89c6);
-  color: #fff;
-  font-family: "Baloo 2", sans-serif;
-  font-size: 1rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  border-radius: 999px;
-  text-decoration: none;
-  transition: opacity 0.18s ease, transform 0.18s ease;
-  box-shadow: 0 4px 15px rgba(232, 74, 166, 0.3);
-}
-
-.order-home-btn:hover {
-  opacity: 0.88;
-  transform: translateY(-2px);
+  margin-bottom: 1.8rem;
+  font-size: 1.05rem;
+  font-weight: 600;
 }
 
 @media (max-width: 480px) {
   .order-page {
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding: 1.25rem 0.9rem 3rem;
+  }
+
+  .order-title {
+    font-size: 2rem;
+  }
+
+  .order-form {
+    padding: 2rem 1.1rem 1.4rem;
   }
 }

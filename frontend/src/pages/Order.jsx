@@ -69,9 +69,13 @@ export default function Order() {
     return (
       <div className="order-page">
         <div className="order-success">
+          <div className="order-success-badge" aria-hidden="true">
+            <div className="sunburst" />
+            <span>🎉</span>
+          </div>
           <h1>Order Received!</h1>
           <p>Thanks for your order! I'll be in touch soon to confirm details and arrange payment.</p>
-          <Link to="/" className="order-home-btn">Back to Home</Link>
+          <Link to="/" className="groovy-btn order-home-btn">Back to Home</Link>
         </div>
       </div>
     );
@@ -84,7 +88,7 @@ export default function Order() {
         <p className="order-subtitle">Fill out the form below and I'll get back to you to confirm your order!</p>
 
         <form className="order-form" onSubmit={handleSubmit}>
-          <div className="order-section-label">Your Info</div>
+          <div className="order-section-label order-section-label--info">Your Info</div>
 
           <div className="order-field">
             <label>Name *</label>
@@ -121,7 +125,7 @@ export default function Order() {
             />
           </div>
 
-          <div className="order-section-label">Your Order</div>
+          <div className="order-section-label order-section-label--order">Your Order</div>
 
           <div className="order-field">
             <label>Item *</label>
@@ -160,7 +164,7 @@ export default function Order() {
             <p className="order-error">Something went wrong. Please try again or reach out directly!</p>
           )}
 
-          <button type="submit" className="order-submit" disabled={status === "sending"}>
+          <button type="submit" className="groovy-btn order-submit" disabled={status === "sending"}>
             {status === "sending" ? "Sending..." : "Place Order"}
           </button>
         </form>

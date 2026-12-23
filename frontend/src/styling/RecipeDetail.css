@@ -1,190 +1,363 @@
 .recipe-detail {
-  padding: calc(var(--nav-height) + 0.5rem) 2rem 2rem;
+  position: relative;
   max-width: 800px;
-  margin: auto;
+  margin: 0 auto;
+  padding: 2rem 2rem 4rem;
   text-align: left;
-  font-family: "Nunito", sans-serif;
-  color: #111;
+  animation: pop-in 0.4s ease-out both;
+}
+
+.recipe-loading {
+  padding: 4rem 1rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: var(--orange);
 }
 
 .recipe-detail h1 {
-  font-family: "Baloo 2", sans-serif;
-  color: #ff66cc;
-  font-size: 2.5rem;
-  font-weight: 800;
-  margin-bottom: 1rem;
+  margin: 0 0 1.4rem;
+  font-size: 2.8rem;
   text-align: center;
+  color: var(--pink);
+  text-shadow:
+    3px 3px 0 var(--mustard),
+    6px 6px 0 var(--brown);
 }
 
-.recipe-detail h2 {
-  font-family: "Nunito", sans-serif;
-  color: #ff3399;
-  margin-top: 0.6rem;
-  margin-bottom: 0.3rem;
+.recipe-sticker {
+  display: table;
+  margin: 0 auto 0.6rem;
+  font-size: 0.95rem;
 }
+
+/* ---------- photo ---------- */
 
 .recipe-image-wrapper {
   position: relative;
   margin-bottom: 1.5rem;
+  border: 3px solid var(--brown);
+  border-radius: 26px;
+  box-shadow: var(--shadow-hard-lg);
+  overflow: hidden;
 }
 
 .recipe-image {
-  width: 100%;
-  max-height: 400px;
-  object-fit: cover;
-  border-radius: 10px;
   display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
 }
 
 .recipe-actions {
   position: absolute;
-  bottom: 0.75rem;
-  right: 0.75rem;
+  bottom: 0.9rem;
+  right: 0.9rem;
   display: flex;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .recipe-btn {
-  background: #ffd1e8;          /* baby pink */
-  border: 1px solid #ff9bd0;    /* slightly darker pink border */
-  color: #c2186a;               /* darker pink text/icon */
-  padding: 0.55rem 0.8rem;
-  border-radius: 999px;
-  cursor: pointer;
-  font-size: 1.05rem;           /* emoji size */
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  font-size: 1.2rem;
   line-height: 1;
+  background: var(--mustard);
+  border: var(--outline);
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--brown);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
+.recipe-btn--primary {
+  background: var(--pink-soft);
+}
+
+.recipe-btn:hover {
+  transform: translate(-1px, -2px) rotate(-8deg);
+}
+
+.recipe-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--brown);
+}
+
+.recipe-description {
+  margin: 0 auto 1.4rem;
+  max-width: 620px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.order-recipe-btn {
+  display: table;
+  margin: 0 auto 2.2rem;
+}
+
+/* ---------- vintage recipe cards ---------- */
+
+.recipe-card {
+  position: relative;
+  margin-bottom: 2rem;
+  padding: 1.4rem 1.75rem 1.5rem 2.6rem;
+  background-color: #fffaf2;
+  border: var(--outline);
+  border-radius: 18px;
+  box-shadow: var(--shadow-hard-lg);
+}
+
+/* lined index-card paper with a pink margin line */
+.ingredients-card {
+  background-image:
+    linear-gradient(to right, transparent 1.7rem, var(--pink-soft) 1.7rem, var(--pink-soft) calc(1.7rem + 2px), transparent calc(1.7rem + 2px)),
+    repeating-linear-gradient(to bottom, transparent 0 calc(2rem - 1px), rgba(74, 44, 29, 0.1) calc(2rem - 1px) 2rem);
+  background-position: 0 0, 0 1.05rem;
+  transform: rotate(-0.5deg);
+}
+
+.steps-card {
+  transform: rotate(0.4deg);
+}
+
+.recipe-card h2 {
+  display: inline-block;
+  margin: -2.6rem 0 0.8rem -1.2rem;
+  padding: 0.25rem 1.1rem;
+  font-size: 1.4rem;
+  color: var(--brown);
+  background: var(--mustard);
+  border: var(--outline);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--brown);
+  transform: rotate(-2deg);
+}
+
+.steps-card h2 {
+  background: var(--lilac);
+  transform: rotate(2deg);
+}
+
+/* ---------- ingredients ---------- */
+
 .ingredients-list {
+  margin: 0;
+  padding: 0;
   list-style: none;
-  padding-left: 0;
-  margin-left: 0;
 }
 
 .ingredient-section-header {
-  list-style: none;
-  margin-top: 0.75rem;
-  margin-bottom: 0.25rem;
-  font-family: "Baloo 2", sans-serif;
-  font-size: 1rem;
-  color: #111827;
+  margin: 0.8rem 0 0.15rem;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100;
+  font-size: 1.05rem;
+  color: var(--rust);
 }
 
 .ingredient-item {
-  margin-bottom: 0.25rem;
+  min-height: 2rem;
+  display: flex;
+  align-items: center;
 }
 
 .ingredient-label {
   display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.02rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
+/* custom groovy checkbox */
 .ingredient-label input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
+  appearance: none;
   flex-shrink: 0;
-  margin-top: 3px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  background: #fff;
+  border: 2px solid var(--brown);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.ingredient-label input[type="checkbox"]::after {
+  content: "✓";
+  font-size: 15px;
+  font-weight: 900;
+  color: #fff;
+  transform: scale(0);
+  transition: transform 0.15s ease;
+}
+
+.ingredient-label input[type="checkbox"]:checked {
+  background: var(--avocado);
+  transform: rotate(-8deg);
+}
+
+.ingredient-label input[type="checkbox"]:checked::after {
+  transform: scale(1);
 }
 
 .ingredient-item.checked span {
   text-decoration: line-through;
-  opacity: 0.65;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 2px;
+  opacity: 0.55;
 }
 
-/* Steps: tighten the number indent */
+/* ---------- steps ---------- */
+
 .steps-list {
-  margin: 0;              /* remove extra outer indent */
-  padding-left: 1.25rem;  /* controls how far in the numbers sit */
-  list-style-position: outside;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .steps-list li {
-  padding-left: 0.35rem;
-  margin-bottom: 0.25rem;
+  counter-increment: step;
+  position: relative;
+  margin-bottom: 0.9rem;
+  padding-left: 2.6rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
 }
+
+.steps-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: -0.6rem;
+  top: -0.05rem;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100;
+  font-weight: 900;
+  font-size: 1rem;
+  color: #fff;
+  background: var(--orange);
+  border: 2px solid var(--brown);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--brown);
+}
+
+.steps-list li:nth-child(4n + 2)::before { background: var(--pink); }
+.steps-list li:nth-child(4n + 3)::before { background: var(--avocado); }
+.steps-list li:nth-child(4n + 4)::before { background: var(--rust); }
+
+/* ---------- mobile ---------- */
 
 @media (max-width: 480px) {
   .recipe-detail {
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding: 1.25rem 1rem 3rem;
   }
 
   .recipe-detail h1 {
-    font-size: 1.8rem;
+    font-size: 2rem;
   }
 
-  .recipe-detail h2 {
+  .recipe-card {
+    padding: 1.2rem 1rem 1.1rem 2.1rem;
+  }
+
+  .recipe-card h2 {
     font-size: 1.2rem;
+    margin-left: -1rem;
+  }
+
+  .ingredients-card {
+    background-image:
+      linear-gradient(to right, transparent 1.3rem, var(--pink-soft) 1.3rem, var(--pink-soft) calc(1.3rem + 2px), transparent calc(1.3rem + 2px)),
+      repeating-linear-gradient(to bottom, transparent 0 calc(2rem - 1px), rgba(74, 44, 29, 0.1) calc(2rem - 1px) 2rem);
+  }
+
+  .steps-list li {
+    padding-left: 2.2rem;
+  }
+
+  .steps-list li::before {
+    left: -0.9rem;
+    width: 1.85rem;
+    height: 1.85rem;
+    font-size: 0.9rem;
   }
 }
 
-.order-recipe-btn {
-  display: block;
-  width: fit-content;
-  margin: 0 auto 1.2rem;
-  padding: 0.55rem 1.5rem;
-  background: linear-gradient(135deg, #e84aa6, #ff89c6);
-  color: #fff;
-  font-family: "Baloo 2", sans-serif;
-  font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  border-radius: 999px;
-  text-decoration: none;
-  transition: opacity 0.18s ease, transform 0.18s ease;
-}
-
-.order-recipe-btn:hover {
-  opacity: 0.88;
-  transform: translateY(-1px);
-}
+/* ---------- print: keep it clean & ink-friendly ---------- */
 
 .print-signature {
   display: none;
 }
 
 @media print {
-  .navbar {
-    display: none;
+  body {
+    background: #fff;
   }
 
-  .recipe-actions {
-    display: none;
+  .navbar,
+  .recipe-actions,
+  .order-recipe-btn,
+  .recipe-sticker {
+    display: none !important;
   }
 
   .recipe-detail {
     padding: 1rem 2rem;
     max-width: 100%;
+    animation: none;
+  }
+
+  .recipe-detail h1 {
+    text-shadow: none;
+    color: var(--brown);
+  }
+
+  .recipe-image-wrapper,
+  .recipe-card {
+    box-shadow: none;
+    transform: none;
   }
 
   .recipe-image {
     max-height: 260px;
   }
 
+  .recipe-card {
+    break-inside: avoid;
+    background-image: none;
+  }
+
   .print-signature {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 0.2rem;
     margin-top: 2.5rem;
     padding-top: 1rem;
-    border-top: 1.5px solid #e84aa6;
-    gap: 0.2rem;
+    border-top: 2px solid var(--pink);
   }
 
   .print-signature-title {
-    font-family: "Baloo 2", sans-serif;
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: #e84aa6;
-    letter-spacing: 0.02em;
+    font-family: var(--font-logo);
+    font-size: 1.5rem;
+    color: var(--pink);
   }
 
   .print-signature-tagline {
-    font-family: "Nunito", sans-serif;
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #888;

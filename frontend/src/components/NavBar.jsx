@@ -43,18 +43,14 @@ export default function NavBar() {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <div className="navbar-brand">
-          <h1 className="navbar-title">Beez Bakes</h1>
-          <p className="navbar-tagline">plant-based recipes</p>
-        </div>
-        <div className="navbar-separator" />
+        <NavLink to="/" className="navbar-brand">
+          <span className="navbar-title">Beez Bakes</span>
+          <span className="navbar-tagline">✿ plant-based recipes ✿</span>
+        </NavLink>
         <div className="navbar-links">
           <NavLink to="/" end>Home</NavLink>
-          <span className="nav-dot" />
           <NavLink to="/cookies">Cookies</NavLink>
-          <span className="nav-dot" />
           <NavLink to="/muffins">Muffins</NavLink>
-          <span className="nav-dot" />
           <NavLink to="/cakes">Cakes</NavLink>
         </div>
         <div className="navbar-bottom">
@@ -76,9 +72,10 @@ export default function NavBar() {
               </ul>
             )}
           </div>
-          <NavLink to="/order" className="navbar-order-btn">Order Now</NavLink>
+          <NavLink to="/order" className="navbar-order-btn groovy-btn">Order Now</NavLink>
         </div>
       </div>
+      <div className="retro-stripes navbar-stripes" aria-hidden="true" />
     </nav>
   );
 }
