@@ -56,21 +56,21 @@
   padding: 0 1.25rem;
 }
 
-/* ---------- recipe card (retro index card) ---------- */
+/* ---------- recipe card (taped-up polaroid) ---------- */
 
 .cookie-card {
-  --band: var(--orange);
+  --tape: var(--mustard);
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 1.6rem 0.9rem 0.9rem;
+  padding: 0.85rem 0.85rem 1.1rem;
   font: inherit;
   color: inherit;
   text-align: center;
-  background: #fffaf2;
-  border: var(--outline);
-  border-radius: 20px;
-  box-shadow: var(--shadow-hard-lg);
+  background: #fffdf8;
+  border: 2px solid var(--brown);
+  border-radius: 4px;
+  box-shadow: 5px 6px 0 rgba(74, 44, 29, 0.85);
   cursor: pointer;
   overflow: visible;
   transform: rotate(var(--tilt, 0deg));
@@ -78,47 +78,48 @@
   animation: pop-in 0.45s ease-out both;
 }
 
-/* every card gets its own tilt + colour band, cycling */
-.cookie-card:nth-child(4n + 1) { --tilt: -1.2deg; --band: var(--orange); }
-.cookie-card:nth-child(4n + 2) { --tilt: 1deg;    --band: var(--pink); }
-.cookie-card:nth-child(4n + 3) { --tilt: -0.6deg; --band: var(--avocado); }
-.cookie-card:nth-child(4n + 4) { --tilt: 1.4deg;  --band: var(--lilac); }
+/* every card gets its own tilt + tape colour, cycling */
+.cookie-card:nth-child(4n + 1) { --tilt: -1.2deg; --tape: var(--mustard); --tape-tilt: -4deg; }
+.cookie-card:nth-child(4n + 2) { --tilt: 1deg;    --tape: var(--pink-soft); --tape-tilt: 3deg; }
+.cookie-card:nth-child(4n + 3) { --tilt: -0.6deg; --tape: #c9d39a; --tape-tilt: -2deg; }
+.cookie-card:nth-child(4n + 4) { --tilt: 1.4deg;  --tape: #d8c8f5; --tape-tilt: 5deg; }
 
-/* stripe band across the top of each card */
+/* strip of washi tape holding the photo up */
 .cookie-card::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 14px;
-  border-radius: 17px 17px 0 0;
-  border-bottom: 2px solid var(--brown);
-  background: linear-gradient(
-    to bottom,
-    var(--mustard) 0 33%,
-    var(--band) 33% 66%,
-    var(--rust) 66% 100%
+  top: -13px;
+  left: 50%;
+  z-index: 1;
+  width: 96px;
+  height: 26px;
+  background: var(--tape);
+  opacity: 0.88;
+  transform: translateX(-50%) rotate(var(--tape-tilt, -3deg));
+  /* torn, zig-zag ends */
+  clip-path: polygon(
+    0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%,
+    0 100%, 4% 75%, 0 50%, 4% 25%
   );
 }
 
 .cookie-card:hover {
-  transform: translate(-3px, -5px) rotate(0deg);
-  box-shadow: 11px 12px 0 var(--brown);
+  transform: translate(-2px, -5px) rotate(0deg);
+  box-shadow: 8px 10px 0 rgba(74, 44, 29, 0.85);
 }
 
 .cookie-card:active {
-  transform: translate(4px, 4px) rotate(0deg);
-  box-shadow: 2px 2px 0 var(--brown);
+  transform: translate(3px, 3px) rotate(0deg);
+  box-shadow: 1px 1px 0 rgba(74, 44, 29, 0.85);
 }
 
 .cookie-image {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  border: 2px solid var(--brown);
-  border-radius: 14px;
+  border: 1.5px solid rgba(74, 44, 29, 0.35);
+  border-radius: 2px;
 }
 
 .cookie-card h2 {
@@ -132,7 +133,7 @@
   position: absolute;
   top: -12px;
   right: -10px;
-  z-index: 1;
+  z-index: 2;
   transform: rotate(10deg);
   background: var(--pink);
   color: #fff;
@@ -171,18 +172,14 @@
   }
 
   .cookie-card {
-    padding: 1.1rem 0.45rem 0.5rem;
-    border-radius: 14px;
-    box-shadow: var(--shadow-hard);
+    padding: 0.5rem 0.5rem 0.65rem;
+    box-shadow: 3px 4px 0 rgba(74, 44, 29, 0.85);
   }
 
   .cookie-card::before {
-    height: 9px;
-    border-radius: 11px 11px 0 0;
-  }
-
-  .cookie-image {
-    border-radius: 9px;
+    top: -9px;
+    width: 62px;
+    height: 18px;
   }
 
   .cookie-card h2 {

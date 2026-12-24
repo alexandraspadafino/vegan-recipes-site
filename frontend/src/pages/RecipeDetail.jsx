@@ -63,6 +63,10 @@ ${steps}
 
   return (
     <div className="recipe-detail">
+      <div className="print-signature" aria-hidden="true">
+        <span className="print-signature-title">Beez Bakes</span>
+        <span className="print-signature-tagline">plant-based recipes worth sharing</span>
+      </div>
       {recipe.sticker && <span className="sticker recipe-sticker">{recipe.sticker}</span>}
       <h1>{recipe.title}</h1>
       <div className="recipe-image-wrapper">
@@ -70,7 +74,6 @@ ${steps}
           src={recipe.image}
           alt={recipe.title}
           className="recipe-image"
-          loading="lazy"
           decoding="async"
         />
         <div className="recipe-actions">
@@ -121,10 +124,6 @@ ${steps}
       </ol>
       </section>
 
-      <div className="print-signature">
-        <span className="print-signature-title">Beez Bakes</span>
-        <span className="print-signature-tagline">plant-based recipes worth sharing</span>
-      </div>
     </div>
   );
 }

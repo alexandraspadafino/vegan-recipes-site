@@ -296,9 +296,20 @@
   display: none;
 }
 
+@page {
+  margin: 0.45in;
+}
+
 @media print {
+  /* Plain white paper, brown ink. Nothing relies on background colours,
+     so it looks the same whether "background graphics" is on or off. */
+  html,
   body {
-    background: #fff;
+    background: #fff !important;
+  }
+
+  body {
+    font-size: 11pt;
   }
 
   .navbar,
@@ -308,49 +319,151 @@
   }
 
   .recipe-detail {
-    padding: 1rem 2rem;
     max-width: 100%;
+    padding: 0;
     animation: none;
   }
 
   .recipe-detail h1 {
-    text-shadow: none;
+    margin: 0 0 0.6rem;
+    font-size: 22pt;
     color: var(--brown);
+    text-shadow: none;
   }
 
-  .recipe-image-wrapper,
-  .recipe-card {
+  .recipe-image-wrapper {
+    width: 70%;
+    margin: 0 auto 0.6rem;
+    border-width: 1.5px;
+    border-radius: 12px;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .recipe-image {
+    max-height: 1.75in;
+  }
+
+  .recipe-description {
+    margin-bottom: 1rem;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  /* cards: thin outline, no fill, no tilt, allowed to split across pages */
+  .recipe-card,
+  .ingredients-card {
+    margin-bottom: 0.9rem;
+    padding: 0.7rem 1rem 0.6rem;
+    background: none;
+    border: 1.5px solid var(--brown);
+    border-radius: 12px;
     box-shadow: none;
     transform: none;
   }
 
-  .recipe-image {
-    max-height: 260px;
+  .steps-card {
+    margin-bottom: 0;
   }
 
-  .recipe-card {
+  .recipe-card h2 {
+    margin: 0 0 0.45rem;
+    padding: 0;
+    font-size: 14pt;
+    color: var(--rust);
+    background: none;
+    border: none;
+    box-shadow: none;
+    transform: none;
+    break-after: avoid;
+  }
+
+  /* ingredients in two columns to save space */
+  .ingredients-list {
+    columns: 2;
+    column-gap: 1.5rem;
+  }
+
+  .ingredient-item,
+  .ingredient-section-header {
+    min-height: 0;
+    margin: 0 0 0.2rem;
     break-inside: avoid;
-    background-image: none;
+  }
+
+  .ingredient-section-header {
+    column-span: all;
+    margin-top: 0.4rem;
+  }
+
+  .ingredient-label {
+    gap: 0.45rem;
+    font-size: 10.5pt;
+    align-items: flex-start;
+  }
+
+  /* empty tick boxes to check off with a pen */
+  .ingredient-label input[type="checkbox"] {
+    width: 13px;
+    height: 13px;
+    margin-top: 2px;
+    border-width: 1.5px;
+    border-radius: 3px;
+    background: none;
+    transform: none;
+  }
+
+  .ingredient-label input[type="checkbox"]::after {
+    color: var(--brown);
+    font-size: 11px;
+  }
+
+  .ingredient-item.checked span {
+    text-decoration: none;
+    opacity: 1;
+  }
+
+  /* step numbers: outlined circles with brown numerals */
+  .steps-list li {
+    margin-bottom: 0.3rem;
+    padding-left: 2rem;
+    font-size: 10.5pt;
+    line-height: 1.38;
+    break-inside: avoid;
+  }
+
+  .steps-list li::before,
+  .steps-list li:nth-child(n)::before {
+    left: 0;
+    top: 0;
+    width: 1.35rem;
+    height: 1.35rem;
+    font-size: 9.5pt;
+    color: var(--brown);
+    background: none;
+    border: 1.5px solid var(--brown);
+    box-shadow: none;
   }
 
   .print-signature {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.2rem;
-    margin-top: 2.5rem;
-    padding-top: 1rem;
-    border-top: 2px solid var(--pink);
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1.5px solid var(--pink);
+    break-inside: avoid;
   }
 
   .print-signature-title {
     font-family: var(--font-logo);
-    font-size: 1.5rem;
+    font-size: 12pt;
     color: var(--pink);
   }
 
   .print-signature-tagline {
-    font-size: 0.75rem;
+    font-size: 7.5pt;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
